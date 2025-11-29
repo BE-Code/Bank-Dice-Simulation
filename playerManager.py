@@ -10,9 +10,9 @@ class PlayerManager:
     for player in self.players:
       player.startNewRound()
 
-  def giveBankChoice(self, roundTotal):
+  def giveBankChoice(self, roundTotal, turnNumber):
     for player in self.players:
-      player.giveBankChoice(roundTotal)
+      player.giveBankChoice(roundTotal, turnNumber)
 
   def finishGame(self):
     winningPlayers = []

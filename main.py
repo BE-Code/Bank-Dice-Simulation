@@ -37,7 +37,7 @@ def round(playerManager):
   while totalScore is not None:
     totalScore = turn(totalScore, turnNumber)
     # print(f"Turn {turnNumber}: {totalScore}")
-    playerManager.giveBankChoice(totalScore)
+    playerManager.giveBankChoice(totalScore, turnNumber)
     turnNumber += 1
 
 def game(playerManager):

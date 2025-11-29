@@ -15,13 +15,13 @@ class Player:
   def startNewRound(self):
     self.hasBankedThisRound = False
 
-  def giveBankChoice(self, roundTotal):
+  def giveBankChoice(self, roundTotal, turnNumber):
     if self.hasBankedThisRound:
       return
     if roundTotal is None:
       # print(f"{self.name} failed")
       return
-    if not self.decidesToBank(roundTotal):
+    if not self.decidesToBank(roundTotal, turnNumber):
       return
 
     self.hasBankedThisRound = True

@@ -1,7 +1,7 @@
 from pydoc import doc
 import random
 from playerManager import PlayerManager
-from strategies import allStrategies
+from strategies import getAllStrategies
 
 ROUNDS_PER_GAME = 15
 GAMES_PER_RUN = 25000
@@ -50,7 +50,7 @@ def game(playerManager):
   playerManager.finishGame()
 
 def main():
-  playerManager = PlayerManager(allStrategies)
+  playerManager = PlayerManager(getAllStrategies())
   for i in range(GAMES_PER_RUN):
     game(playerManager)
     print(f"\rProgress: {(i+1)/GAMES_PER_RUN*100:.1f}%", end='', flush=True)

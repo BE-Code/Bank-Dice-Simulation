@@ -9,7 +9,10 @@ def getScoreBasedStrategies():
   return strategies
 
 def getRandomStrategies():
-  return [Player("Random", lambda score, turnNumber: random.random() < 0.5)]
+  strategies = []
+  for i in range(0, 10):
+    strategies.append(Player(f"Random {i*10}%", lambda score, turnNumber, p=i*0.1: random.random() < p))
+  return strategies
 
 def getTurnBasedStrategies():
   strategies = []

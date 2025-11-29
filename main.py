@@ -1,31 +1,10 @@
 from pydoc import doc
 import random
+from player import Player
+from playerManager import PlayerManager
 
 ROUNDS_PER_GAME = 15
-
-class Player:
-  def __init__(self, name, decidesToBank):
-    self.name = name
-    self.decidesToBank = decidesToBank
-    self.score = 0
-    self.hasBankedThisRound = False
-
-  def startNewRound(self):
-    self.hasBankedThisRound = False
-
-  def giveBankChoice(self, roundTotal):
-    if self.hasBankedThisRound:
-      return
-    if roundTotal is None:
-      print(f"{self.name} failed")
-      return
-    if not self.decidesToBank(roundTotal):
-      return
-
-    self.hasBankedThisRound = True
-    self.score += roundTotal
-    print(f"\"{self.name}\" banks {roundTotal} and now has {self.score}")
-    return
+GAMES_PER_RUN = 5000
 
 allStrategies = [
   Player("Over 100", lambda score: score > 100),
@@ -54,25 +33,31 @@ def turn(currentScore, turnNumber):
   # print(f"Roll:  {rollA} {rollB}")
   return newScore
 
-def round(players):
+def round(playerManager):
   print("\nStarting round")
-  for player in players:
-    player.startNewRound()
+  playerManager.startNewRound()
   totalScore = 0
   turnNumber = 1
   while totalScore is not None:
     totalScore = turn(totalScore, turnNumber)
     print(f"Turn {turnNumber}: {totalScore}")
-    for player in players:
-      player.giveBankChoice(totalScore)
+    playerManager.giveBankChoice(totalScore)
     turnNumber += 1
 
-def main():
-  for i in range(ROUNDS_PER_GAME):
-    round(allStrategies)
+def game(playerManager):
+  print("\nStarting game")
+  playerManager.startNewGame()
 
-  print("\nFinal scores:")
-  for player in allStrategies:
-    print(f"{player.name}: {player.score}")
+  for _ in range(ROUNDS_PER_GAME):
+    round(playerManager)
+
+  playerManager.finishGame()
+
+def main():
+  playerManager = PlayerManager(allStrategies)
+  for _ in range(GAMES_PER_RUN):
+    game(playerManager)
+
+  playerManager.finishRun(GAMES_PER_RUN)
 
 main()

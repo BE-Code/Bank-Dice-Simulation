@@ -23,17 +23,26 @@ class PlayerManager:
         winningPlayers = [player]
       elif player.score == highestScore:
         winningPlayers.append(player)
-    for player in winningPlayers:
-      player.recordWin()
-
-    print("\nFinal scores:")
     for player in self.players:
-      print(f"{player.name}: {player.score}")
+      player.finishGame(player in winningPlayers)
+
+    # print("\nFinal scores:")
+    # for player in self.players:
+    #   print(f"{player.name}: {player.score}")
     return
 
   def finishRun(self, gamesPerRun):
     print(f"\nRun complete: {gamesPerRun} games")
-    sortedPlayers = sorted(self.players, key=lambda x: x.winCount, reverse=True)
-    for player in sortedPlayers:
-      print(f"{player.name}: {player.winCount / gamesPerRun * 100:.2f}% wins")
+    for player in self.players:
+      player.finishRun()
+
+    # print("\nPlayers by win count:")
+    # playersByWinCount = sorted(self.players, key=lambda x: x.winCount, reverse=True)
+    # for player in playersByWinCount:
+    #   print(f"{player.name}: {player.winCount / gamesPerRun * 100:.2f}% wins")
+
+    print("\nPlayers by median score:")
+    playersByMedianScore = sorted(self.players, key=lambda x: x.medianScore, reverse=True)
+    for player in playersByMedianScore:
+      print(f"{player.name}: {player.medianScore:.2f}")
     return

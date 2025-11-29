@@ -10,6 +10,23 @@ class Player:
     self.score = 0
     self.hasBankedThisRound = False
 
+  def startNewRound(self):
+    self.hasBankedThisRound = False
+
+  def giveBankChoice(self, roundTotal):
+    if self.hasBankedThisRound:
+      return
+    if roundTotal is None:
+      print(f"{self.name} failed")
+      return
+    if not self.decidesToBank(roundTotal):
+      return
+
+    self.hasBankedThisRound = True
+    self.score += roundTotal
+    print(f"\"{self.name}\" banks {roundTotal} and now has {self.score}")
+    return
+
 allStrategies = [
   Player("Over 100", lambda score: score > 100),
 ]
@@ -34,36 +51,27 @@ def turn(currentScore, turnNumber):
     else:
       newScore = currentScore + diceTotal
 
-  print(f"Roll:  {rollA} {rollB}")
+  # print(f"Roll:  {rollA} {rollB}")
   return newScore
 
 def round(players):
   print("\nStarting round")
   for player in players:
-    player.hasBankedThisRound = False
+    player.startNewRound()
   totalScore = 0
   turnNumber = 1
   while totalScore is not None:
     totalScore = turn(totalScore, turnNumber)
     print(f"Turn {turnNumber}: {totalScore}")
     for player in players:
-      if (totalScore is not None and
-          not player.hasBankedThisRound and
-          player.decidesToBank(totalScore)):
-        player.hasBankedThisRound = True
-        player.score += totalScore
-        print(f"{player.name} banks {totalScore} and now has {player.score}")
+      player.giveBankChoice(totalScore)
     turnNumber += 1
-
-  for player in players:
-    if not player.hasBankedThisRound:
-      print(f"{player.name} failed")
 
 def main():
   for i in range(ROUNDS_PER_GAME):
     round(allStrategies)
 
-  print("\n\nFinal scores:")
+  print("\nFinal scores:")
   for player in allStrategies:
     print(f"{player.name}: {player.score}")
 
